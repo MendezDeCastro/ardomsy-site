@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ardomsy Tous Unis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    header {
+      text-align: center;
+      font-size: 64px;
+      font-weight: bold;
+      padding: 60px 20px;
+      background: linear-gradient(270deg, #ff4081, #2196f3, #4caf50, #ffeb3b);
+      background-size: 800% 800%;
+      color: white;
+      animation: moveBg 10s ease infinite;
+    }
+
+    @keyframes moveBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 0 50px;
+    }
+
+    .description {
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .button-item {
+      flex: 1 1 220px;
+      text-align: center;
+    }
+
+    .button-item p {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .button-wrapper {
+      display: inline-block;
+      position: relative;
+      padding: 3px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, magenta, red);
+      background-size: 400% 400%;
+      animation: rotateBorder 10s linear infinite;
+    }
+
+    .button-wrapper a {
+      display: inline-block;
+      padding: 18px 28px;
+      border-radius: 12px;
+      background-color: #2196f3;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    @keyframes rotateBorder {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 400% 0%; }
+    }
+
+    .video-container video {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    .carousel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1400px;
+      margin: 50px auto;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-slide {
+      flex: 0 0 calc(100% / 3); /* 3 images visibles au lieu de 7 */
+      padding: 5px;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      border-radius: 12px; /* arrondi plus doux */
+      display: block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25); /* petit effet relief */
+    }
+
+    h2 {
+      text-align: center;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    @media screen and (max-width: 768px) {
+      header { font-size: 48px; padding: 40px; }
+      section { margin: 60px auto; padding: 0 25px; }
+      .description { font-size: 16px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      header { font-size: 32px; padding: 30px; }
+      section { margin: 40px auto; padding: 0 20px; }
+      .description { font-size: 14px; }
+      .carousel-grid { grid-template-columns: 1fr; }
+    }
+	.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid white; /* contour fin */
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent; /* pas de couleur */
+  box-shadow: none;
+  transition: transform 0.3s, color 0.3s;
+  z-index: 10;
+}
+
+.carousel-button:hover {
+  transform: translateY(-50%) scale(1.2);
+  color: #2196f3; /* couleur de la flèche au survol */
+  border-color: #2196f3; /* contour au survol */
+}
+
+.carousel-button.prev {
+  left: 10px;
+}
+
+.carousel-button.next {
+  right: 10px;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    Bienvenue chez Ardomsy Tous Unis
+  </header>
+
+  <!-- Texte -->
+  <section class="description">
+    <p>Ardomsy Tous Unis est une association qui reverse des fonds pour la recherche contre le cancer en organisant des événements familiaux remplis de joie et de solidarité. Nos manifestations deviennent chaque année plus ambitieuses, plus magiques, et plus inoubliables, grâce à nos bénévoles… et surtout, grâce à vous !</p>
+
+    <p>Depuis sa création, Ardomsy Tous Unis s’engage à faire de chaque rencontre un moment d’espoir, de partage et d’émotion. Derrière chaque stand, chaque spectacle, chaque sourire, il y a une volonté commune : se battre contre la maladie tout en créant des souvenirs heureux.</p>
+
+    <p>Nos événements ne sont pas seulement festifs, ils sont porteurs de sens. Ils rassemblent petits et grands autour d’une cause essentielle : soutenir la recherche, accompagner les familles, briser l’isolement, et montrer que la solidarité peut tout changer.</p>
+
+    <p>C’est pourquoi tous les fonds récoltés lors de nos manifestations sont reversés à Gustave Roussy, premier centre de recherche pour la lutte contre le cancer en Europe, reconnu mondialement pour ses avancées dans la recherche et l’innovation médicale. En soutenant Ardomsy Tous Unis, vous soutenez directement la recherche de pointe menée par Gustave Roussy, et vous contribuez à donner de l’espoir à des milliers de familles.</p>
+
+    <p>Avec votre présence, vos dons, votre énergie, vous participez activement à cette belle aventure humaine. Ensemble, nous prouvons que l’union fait la force… et même la fête !</p>
+
+    <p>Et ce n’est qu’un début. D’autres projets, encore plus lumineux, nous attendent. Rejoignez-nous, parlez de nous, soutenez-nous, parce que chaque geste compte, et que chaque sourire rapproche un peu plus de la victoire.</p>
+
+    <p>Merci d’être à nos côtés. Continuons, ensemble, à faire grandir l’espoir.</p>
+  </section>
+
+  <!-- Boutons -->
+  <section class="button-container">
+    <div class="button-item">
+      <p>Rejoignez-nous 🫂</p>
+      <div class="button-wrapper">
+        <a href="https://www.helloasso.com/associations/ardomsy-tous-unis/adhesions/1?_gl=1%2alp4ou4%2a_gcl_aw%2aR0NMLjE3NTU4NjA5NDAuQ2owS0NRandxcURGQmhEaEFSSXNBSUhUbGtzQVFLc3REcGdOM0M3Qjc4QlR2THZzdTM3RkNkZlVaZnc5Qy1tc3U3OV9tZmI0eTA1ZGRfRWFBc3l2RUFMd193Y0I.%2a_gcl_au%2aMjAwOTU3NjU2Ni4xNzUyNjk1NTAyLjQxOTIzODIwLjE3NTU1NDk5NjkuMTc1NTU0OTk2OQ..">Adhésion</a>
+      </div>
+    </div>
+    <div class="button-item">
+      <p>Réservation paiement unique 🎟️</p>
+      <div class="button-wrapper">
+        <a href="https://www.helloasso.com/associations/ardomsy-tous-unis/evenements/nouvel-an-eurville-bienville-2025-2026-2?_gl=1%2alp4ou4%2a_gcl_aw%2aR0NMLjE3NTU4NjA5NDAuQ2owS0NRandxcURGQmhEaEFSSXNBSUhUbGtzQVFLc3REcGdOM0M3Qjc4QlR2THZzdTM3RkNkZlVaZnc5Qy1tc3U3OV9tZmI0eTA1ZGRfRWFBc3l2RUFMd193Y0I.%2a_gcl_au%2aMjAwOTU3NjU2Ni4xNzUyNjk1NTAyLjQxOTIzODIwLjE3NTU1NDk5NjkuMTc1NTU0OTk2OQ..">Billetterie</a>
+      </div>
+    </div>
+    <div class="button-item">
+      <p>Réservation paiement en plusieurs fois sans frais 🎟️</p>
+      <div class="button-wrapper">
+        <a href="https://www.helloasso.com/associations/ardomsy-tous-unis/adhesions/2?_gl=1%2a1qdg4k1%2a_gcl_aw%2aR0NMLjE3NTYwNTUyNjUuQ2owS0NRanc4S3JGQmhEVUFSSXNBTXZJQXBaN1VDVjBKc09kMTBtejlGcEJXZ0VIS2hrNWxJRzBqSTFsUFJfS0xYQUUxQXBZbm1XUk5GOGFBc1VVRUFMd193Y0I.%2a_gcl_au%2aMjAwOTU3NjU2Ni4xNzUyNjk1NTAyLjE4NDkwNzQ2MjkuMTc1NjA2OTY3MS4xNzU2MDY5Njcw..">Billetterie</a>
+      </div>
+    </div>
+    <div class="button-item">
+      <p>Boutique 🛒</p>
+      <div class="button-wrapper">
+        <a href="https://www.helloasso.com/associations/ardomsy-tous-unis/boutiques/boutique-en-ligne?_gl=1%2alp4ou4%2a_gcl_aw%2aR0NMLjE3NTU4NjA5NDAuQ2owS0NRandxcURGQmhEaEFSSXNBSUhUbGtzQVFLc3REcGdOM0M3Qjc4QlR2THZzdTM3RkNkZlVaZnc5Qy1tc3U3OV9tZmI0eTA1ZGRfRWFBc3l2RUFMd193Y0I.%2a_gcl_au%2aMjAwOTU3NjU2Ni4xNzUyNjk1NTAyLjQxOTIzODIwLjE3NTU1NDk5NjkuMTc1NTU0OTk2OQ..">Boutique</a>
+      </div>
+    </div>
+    <div class="button-item">
+      <p>Soutenez nous 💛</p>
+      <div class="button-wrapper">
+        <a href="https://www.helloasso.com/associations/ardomsy-tous-unis/formulaires/2?_gl=1%2alp4ou4%2a_gcl_aw%2aR0NMLjE3NTU4NjA5NDAuQ2owS0NRandxcURGQmhEaEFSSXNBSUhUbGtzQVFLc3REcGdOM0M3Qjc4QlR2THZzdTM3RkNkZlVaZnc5Qy1tc3U3OV9tZmI0eTA1ZGRfRWFBc3l2RUFMd193Y0I.%2a_gcl_au%2aMjAwOTU3NjU2Ni4xNzUyNjk1NTAyLjQxOTIzODIwLjE3NTU1NDk5NjkuMTc1NTU0OTk2OQ..">Dons</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vidéo -->
+  <section class="video-container">
+    <video controls>
+      <source src="Bienvenue dans l’univers d’Ardomsy. (5).mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la lecture de vidéos.
+    </video>
+  </section>
+
+ <!-- 6 Carrousels en colonne -->
+<section>
+  <!-- Carrousel 1 -->
+  <h2>1er Mai 2024</h2>
+  <div class="carousel-container">
+  <button class="carousel-button prev">‹</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="475539889_122190347186252301_4046220387463940624_n.jpg"></div>
+      <div class="carousel-slide"><img src="475956577_122190347366252301_3334114550515979518_n.jpg"></div>
+      <div class="carousel-slide"><img src="475970490_122190347600252301_7585285050558476602_n.jpg"></div>
+	  <div class="carousel-slide"><img src="476075165_122190347006252301_2130514442093106914_n.jpg"></div>
+	  <div class="carousel-slide"><img src="476165805_122190347324252301_8574363948711852283_n.jpg"></div>
+	  <div class="carousel-slide"><img src="476129527_122190347570252301_7953772407513747312_n.jpg"></div>
+    </div>
+	<button class="carousel-button next">›</button>
+  </div>
+ 
+ <section class="video-container">
+    <video controls>
+      <source src="vidéo drone(1).mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la lecture de vidéos.
+    </video>
+  </section>
+
+  <!-- Carrousel 2 -->
+  <h2>Marche Gourmande 2024</h2>
+  <div class="carousel-container">
+  <button class="carousel-button prev">‹</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="de88b2db-f0ab-47e0-8184-efa71deb0cfe.jpg"></div>
+      <div class="carousel-slide"><img src="476965428_122192110994252301_8413711268572502187_n.jpg"></div>
+      <div class="carousel-slide"><img src="476966234_122192110730252301_7208259024756134152_n.jpg"></div>
+	  <div class="carousel-slide"><img src="242c38a6-22cb-4e8d-bdd4-32998f1e0ec5.jpg"></div>
+      <div class="carousel-slide"><img src="404c9e94-639c-46df-bb16-07e2251199ef.jpg"></div>
+      <div class="carousel-slide"><img src="479183520_122192111156252301_4438972155591477892_n.jpg"></div>
+    </div>
+	<button class="carousel-button next">›</button>
+  </div>
+
+  <!-- Carrousel 3 -->
+  <h2>Marché Semi-Nocturne 2024</h2>
+  <div class="carousel-container">
+  <button class="carousel-button prev">‹</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="477600539_122192446262252301_8474413931031791384_n.jpg"></div>
+      <div class="carousel-slide"><img src="28512aca-c25f-4772-961a-e7e4421d7f6c.jpg"></div>
+      <div class="carousel-slide"><img src="480034553_122192446028252301_1102447943949418173_n.jpg"></div>
+	  <div class="carousel-slide"><img src="480166890_122192446316252301_952838092277846922_n.jpg"></div>
+      <div class="carousel-slide"><img src="480210329_122192446046252301_171749343940732148_n.jpg"></div>
+      <div class="carousel-slide"><img src="ec9302f4-db34-408a-8f78-a1291a0ea220.jpg"></div>
+    </div>
+	<button class="carousel-button next">›</button>
+  </div>
+
+  <!-- Carrousel 4 -->
+  <h2>Repas Dansant 2024</h2>
+  <div class="carousel-container">
+  <button class="carousel-button prev">‹</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="477849440_122192443880252301_3806050293235940100_n.jpg"></div>
+      <div class="carousel-slide"><img src="478373184_122192444042252301_6068312908027570273_n.jpg"></div>
+      <div class="carousel-slide"><img src="479276204_122192444114252301_633650786412166051_n.jpg"></div>
+	  <div class="carousel-slide"><img src="480049647_122192444174252301_3696174622627892760_n.jpg"></div>
+      <div class="carousel-slide"><img src="480225860_122192444084252301_6563511396210414734_n.jpg"></div>
+      <div class="carousel-slide"><img src="480183151_122192444054252301_8120174362333354346_n.jpg"></div>
+    </div>
+	<button class="carousel-button next">›</button>
+  </div>
+
+  <!-- Carrousel 5 -->
+  <h2>1er Mai 2025</h2>
+  <div class="carousel-container">
+  <button class="carousel-button prev">‹</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="DSC09110.jpg"></div>
+      <div class="carousel-slide"><img src="DSC08984.jpg"></div>
+      <div class="carousel-slide"><img src="c7070f0b-382e-47b7-9f78-84292459eeac.jpg"></div>
+	  <div class="carousel-slide"><img src="498708421_122214010190252301_9094981665766484537_n.jpg"></div>
+	  <div class="carousel-slide"><img src="DSC08970.jpg"></div>
+	  <div class="carousel-slide"><img src="497525781_122214010718252301_9034840396999834889_n.jpg"></div>
+	  <div class="carousel-slide"><img src="497598888_122214011570252301_1373830312296212926_n.jpg"></div>
+	  <div class="carousel-slide"><img src="497844601_122214010862252301_8152866654795069327_n.jpg"></div>
+    </div>
+	<button class="carousel-button next">›</button>
+  </div>
+
+  <!-- Carrousel 6 -->
+  <h2>Remise des Chèques</h2>
+  <div class="carousel-container">
+  <button class="carousel-button prev">‹</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="0c995cd6-369c-4564-8bbe-0b596132c646.jpg"></div>
+      <div class="carousel-slide"><img src="5f78da02-910d-49ae-b9af-510081c50ca8.jpg"></div>
+      <div class="carousel-slide"><img src="83e0aa3f-4df7-4bd1-8d10-484947677712.jpg"></div>
+      <div class="carousel-slide"><img src="f036e2f5-912d-4444-bc81-f54a526de548.jpg"></div>
+      <div class="carousel-slide"><img src="479810664_122192267672252301_2660702639061780492_n.jpg"></div>
+      <div class="carousel-slide"><img src="480296097_1175197820859076_7517116311057721632_n.jpg"></div>
+    </div>
+	<button class="carousel-button next">›</button>
+  </div>
+</section>
+
+
+  </div>
+
+  <script>
+    const visibleSlides = 3; // au lieu de 7
+    document.querySelectorAll('.carousel-container').forEach((carousel) => {
+      let slideIndex = 0;
+      const track = carousel.querySelector('.carousel-track');
+      const slides = carousel.querySelectorAll('.carousel-slide');
+
+      function nextSlide() {
+        slideIndex++;
+        if (slideIndex > slides.length - visibleSlides) slideIndex = 0;
+        const offset = -(slideIndex * (100 / visibleSlides));
+        track.style.transform = `translateX(${offset}%)`;
+      }
+    });
+  </script>
+  <footer style="text-align:center; padding:20px; background:#f2f2f2; font-size:14px;">
+  <p>
+    <a href="file:///C:/Users/Ethan/Documents/ardomsy/Code%20Site%20HTML/code%20nouvel%20an/Nouveau%20dossier/politique-confidentialite.html.html" style="color:#555; text-decoration:none;">
+      Politique de Confidentialité
+	  
+    
+	</a>
+  </p>
+</footer>
+<script>
+document.querySelectorAll('.carousel-container').forEach((carousel) => {
+  const track = carousel.querySelector('.carousel-track');
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  const prevButton = carousel.querySelector('.prev');
+  const nextButton = carousel.querySelector('.next');
+  const visibleSlides = 3;
+  let slideIndex = 0;
+
+  function updateCarousel() {
+    const offset = -(slideIndex * (100 / visibleSlides));
+    track.style.transform = `translateX(${offset}%)`;
+  }
+
+  nextButton.addEventListener('click', () => {
+    slideIndex++;
+    if (slideIndex > slides.length - visibleSlides) slideIndex = 0;
+    updateCarousel();
+  });
+
+  prevButton.addEventListener('click', () => {
+    slideIndex--;
+    if (slideIndex < 0) slideIndex = slides.length - visibleSlides;
+    updateCarousel();
+  });
+
+});
+</script>
+
+
+</body>
+</html>
